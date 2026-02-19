@@ -261,6 +261,10 @@ export const uploadTopic = async (
   } catch (error: unknown) {
     rethrowWithData(error, { fileText });
   }
+
+  // Reset the file input so the same file can be uploaded again.
+  // Without this, the browser's onChange won't fire for the same file because the value hasn't changed.
+  event.target.value = "";
 };
 
 export const loadStores = async (diagramData?: TopicData) => {
